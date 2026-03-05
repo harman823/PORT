@@ -16,16 +16,16 @@ import '../styles/global.scss'
   <head>
     <meta charset="utf-8" />
 
-    <title>AW 2025 Portfolio – Open Source Edition</title>
+    <title>Harman Malik 2025 Portfolio</title>
 
     <meta
       name="description"
-      content="Take a peek behind the scenes of a senior dev’s awarded portfolio. Clone it, learn from it, build your own. But don’t just steal it—the community will call you out, and you’ll doom yourself to eternal mediocrity." />
+      content="Harman Malik - Creative Developer. Data Analyst and Full-Stack Engineer." />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
 
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="canonical" href="https://public.wodniack.dev/" />
+    <link rel="canonical" href="https://github.com/harman823" />
 
     <link
       rel="icon"
@@ -40,7 +40,7 @@ import '../styles/global.scss'
       sizes="180x180"
       href="/icons/apple-touch-icon.png"
     />
-    <meta name="apple-mobile-web-app-title" content="AW Portfolio" />
+    <meta name="apple-mobile-web-app-title" content="HM Portfolio" />
 
     <meta name="theme-color" content="#160000" />
     <meta name="msapplication-navbutton-color" content="#160000" />
@@ -48,15 +48,15 @@ import '../styles/global.scss'
 
     <meta property="og:locale" content="en_GB" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Antoine Wodniack 2025 Portfolio – Open Source Edition" />
-    <meta property="og:description" content="Take a peek behind the scenes of a senior dev’s awarded portfolio. Clone it, learn from it, build your own. But don’t just steal it—the community will call you out, and you’ll doom yourself to eternal mediocrity." />
-    <meta property="og:url" content="https://public.wodniack.dev/" />
-    <meta property="og:site_name" content="Antoine Wodniack 2025 Portfolio – Open Source Edition" />
-    <meta property="og:image" content="https://public.wodniack.dev/images/aw-creative-developer.png" />
+    <meta property="og:title" content="Harman Malik 2025 Portfolio" />
+    <meta property="og:description" content="Harman Malik - Creative Developer. Data Analyst and Full-Stack Engineer." />
+    <meta property="og:url" content="https://github.com/harman823" />
+    <meta property="og:site_name" content="Harman Malik 2025 Portfolio" />
+    <meta property="og:image" content="https://github.com/harman823.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="675" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://public.wodniack.dev/images/aw-creative-developer.png" />
+    <meta name="twitter:image" content="https://github.com/harman823.png" />
 
     <link
       rel="preload"
@@ -121,14 +121,7 @@ import '../styles/global.scss'
       style="opacity: 1; position: fixed; top: 0; left: 0; z-index: 50; width: 100%; height: 100%; background: #F40C3F;"
     >
       <div class="sb-logo js-logo">
-        <div class="sb__path sb__path--v sb__path--v-1 js-logo-line-v"></div>
-        <div class="sb__path sb__path--h sb__path--h-1 js-logo-line-h"></div>
-        <div class="sb__path sb__path--v sb__path--v-2 js-logo-line-v"></div>
-        <div class="sb__path sb__path--v sb__path--v-3 js-logo-line-v"></div>
-        <div class="sb__path sb__path--h sb__path--h-2 js-logo-line-h"></div>
-        <div class="sb__path sb__path--v sb__path--v-4 js-logo-line-v"></div>
-        <div class="sb__path sb__path--h sb__path--h-3 js-logo-line-h"></div>
-        <div class="sb__path sb__path--v sb__path--v-5 js-logo-line-v"></div>
+        <div style="font-family: inherit; font-size: 3rem; font-weight: bold; color: black; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; letter-spacing:-0.1em; opacity: 0;" class="js-hm-logo">HM</div>
       </div><!-- .sb-logo -->
 
       <div class="site-intro__border site-intro__border--top js-border-top">
@@ -290,7 +283,12 @@ import '../styles/global.scss'
        * Init lenis
        */
       initLenis() {
-        const lenis = new Lenis()
+        // Optimize Lenis configuration for smooth scrolling on low-end laptops
+        const lenis = new Lenis({
+          lerp: 0.1,
+          smoothWheel: true,
+          wheelMultiplier: 1.2
+        })
 
         lenis.on('scroll', ScrollTrigger.update)
 
@@ -298,7 +296,8 @@ import '../styles/global.scss'
           lenis.raf(time * 1000)
         })
 
-        gsap.ticker.lagSmoothing(0)
+        // Use default GSAP lag smoothing to handle frame drops gracefully
+        // gsap.ticker.lagSmoothing(0) // Removed: forced updates on lag spikes can hang potato PCs
 
         window.lenis = lenis
         this.lenis = lenis
@@ -410,66 +409,32 @@ import '../styles/global.scss'
           background: 'transparent',
         })
 
+        const hmLogo: HTMLElement = intro.querySelector('.js-hm-logo')
+
         tl.fromTo(
-          logoLinesV,
+          hmLogo,
           {
-            scaleY: 0,
+            opacity: 0,
+            scale: 0.5,
           },
           {
-            scaleY: 1,
+            opacity: 1,
+            scale: 1,
             duration: 1,
-            ease: 'power4.inOut',
-            stagger: 0.15,
+            ease: 'power4.out',
           },
           0
         )
 
-        tl.fromTo(
-          logoLinesH,
+        tl.to(
+          hmLogo,
           {
-            scaleX: 0,
-          },
-          {
-            scaleX: 1,
-            duration: 0.4,
-            ease: 'power4.inOut',
-            stagger: 0,
-          },
-          1
-        )
-
-        tl.set(logoLinesV, {
-          transformOrigin: '50% 0',
-        })
-
-        tl.fromTo(
-          logoLinesV,
-          {
-            scaleY: 1,
-          },
-          {
-            scaleY: 0,
+            opacity: 0,
+            scale: 1.5,
             duration: 1,
             ease: 'power4.in',
-            immediateRender: false,
-            stagger: 0.1,
           },
           2
-        )
-
-        tl.fromTo(
-          logoLinesH,
-          {
-            scaleY: 1,
-          },
-          {
-            scaleY: 0,
-            duration: 0.5,
-            ease: 'power4.in',
-            immediateRender: false,
-            stagger: 0.1,
-          },
-          2.1
         )
 
         tl.from(
@@ -554,7 +519,6 @@ import '../styles/global.scss'
       border-color: map.get($theme-colors, 'default', 'secondary');
       border-style: solid;
       border-width: 0 1rem 0 0;
-      mix-blend-mode: darken;
       transform: translate3d(-100%, 0, 0);
 
       pointer-events: none;

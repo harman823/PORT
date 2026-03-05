@@ -37,8 +37,8 @@ const lines = [
             </div>
           ))
         }
-        <a href="mailto:hello@wodniack.dev" class="s__cta__link">
-          hello@wodniack.dev
+        <a href="mailto:harmanrox823@gmail.com" class="s__cta__link">
+          harmanrox823@gmail.com
         </a>
 
         <div class="s__cta__stars">
@@ -249,11 +249,11 @@ const lines = [
     onIntersect(e) {
       this.isPaused = !e.detail.isIntersecting
 
-      if (this.isPaused) {
-        Emitter.off('tick', this.tick, this)
-      } else {
-        Emitter.on('tick', this.tick, this)
-      }
+      // if (this.isPaused) {
+      //   Emitter.off('tick', this.tick, this)
+      // } else {
+      //   Emitter.on('tick', this.tick, this)
+      // }
     }
 
     /**
@@ -589,31 +589,7 @@ const lines = [
     position: relative;
     z-index: 2;
 
-    padding: 55rem 0 0;
-
-    @include mq(desktop-lg) {
-      padding-top: 48rem;
-    }
-
-    @include mq(desktop-md) {
-      padding-top: 41.25rem;
-    }
-
-    @include mq(desktop-sm) {
-      padding-top: 34.375rem;
-    }
-
-    @include mq(tablet) {
-      padding-top: 36rem;
-    }
-
-    @include mq(tablet-sm) {
-      padding-top: 30rem;
-    }
-
-    @include mq(phone) {
-      padding-top: 21.6rem;
-    }
+    padding: 5rem 0 0;
 
     .s__inner {
       @include flex(column, center, center);

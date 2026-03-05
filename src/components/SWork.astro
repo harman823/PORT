@@ -13,12 +13,12 @@ const info = {
     site: 'https://codepen.io/wodniack',
   },
   Dummy1: {
-    title: 'Dummy Project 1',
-    site: 'https://wodniack.dev',
+    title: 'AQIWEBPROJ - ML Prediction App',
+    site: 'https://github.com/harman823',
   },
   Dummy2: {
-    title: 'Dummy Project 2',
-    site: 'https://wodniack.dev',
+    title: 'GOOGDRIVCLON - FastAPI Drive Clone',
+    site: 'https://github.com/harman823',
   },
   Dummy3: {
     title: 'Dummy Project 3',
@@ -83,15 +83,15 @@ videos.forEach((video, index) => {
   }
 })
 
-// Create dummy projects with 3 videos each
-for (let i = 1; i <= 14; i++) {
+// Create dummy projects with fewer videos (2 projects, 2 videos each) for extreme performance gains
+for (let i = 1; i <= 2; i++) {
   const key = `Dummy${i}`
   const project = info[key]
   if (!project) continue
 
-  for (let j = 0; j < 4; j++) {
+  for (let j = 0; j < 2; j++) {
     projects.push({
-      caption: `${project.title} - Video ${j + 1}`,
+      caption: `${project.title}`,
       site: project.site,
       src: dummyVideo
     })

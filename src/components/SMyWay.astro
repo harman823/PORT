@@ -117,25 +117,13 @@ const frames = [
   <div class="s__catcher">
     <div class="s__catcher__distorted-wrapper">
       <div class="s__catcher__distorted">
-        <div class="s__catcher__text s__catcher__text--distorted">
-          Remember <br />
-          not to <br />
-          steal <br />
-          this
+        <div class="s__catcher__text s__catcher__text--distorted" style="line-height: .9;">
+          READY <br />
+          TO <br />
+          CONTACT
         </div>
       </div><!-- .s__catcher__distorted -->
     </div><!-- .s__catcher__distorted-wrapper -->
-
-    <div class="s__catcher__normal-wrapper">
-      <div class="s__catcher__normal">
-        <div class="s__catcher__text s__catcher__text--normal">
-          Remember <br />
-          not to <br />
-          steal <br />
-          this
-        </div>
-      </div><!-- .s__catcher__normal -->
-    </div><!-- .s__catcher__normal-wrapper -->
   </div><!-- .s__catcher -->
 
   <svg class="s__svg js-svg">
@@ -275,10 +263,10 @@ const frames = [
      * Bind events
      */
     bindEvents() {
-      Emitter.on('mousemove', this.onMouseMove, this)
+      // Emitter.on('mousemove', this.onMouseMove, this) // Disabled for performance
       Emitter.on('resize', this.onResize, this)
       Emitter.on('scroll', this.onScroll, this)
-      Emitter.on('tick', this.tick, this)
+      // Emitter.on('tick', this.tick, this) // Disabled for performance
 
       this.objects.forEach((object) => {
         object.el.addEventListener('mousedown', this.objectDragStart.bind(this))
